@@ -33,3 +33,14 @@ Thumbs.db
 *.bak
 *.tmp
 
+# Credentials and secrets (never commit)
+.env
+.env.*
+*.key
+*.pem
+kaggle.json
+credentials.json
+access_token
+.kaggle/
+
+

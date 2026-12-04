@@ -1,0 +1,23 @@
+{
+  "shard_id": 0,
+  "device_name": "Tesla T4",
+  "items_assigned": 500,
+  "items_completed": 500,
+  "quota_guard_triggered": false,
+  "model_load_seconds": 11.28621649500002,
+  "total_wall_seconds": 1313.4339919660001,
+  "total_gen_tokens": 67566,
+  "total_gen_seconds": 1234.0819377270009,
+  "gen_tokens_per_sec": 54.750011271088475,
+  "mean_probe_seconds": 0.10554523865600288,
+  "vram_after_load_gb": 7.4925713539123535,
+  "peak_allocated_vram_gb": 8.176825523376465,
+  "peak_reserved_vram_gb": 8.455078125,
+  "nvidia_smi_end": {
+    "ok": true,
+    "lines": [
+      "0, Tesla T4, 15360, 7839, 7073, 580.178.04",
+      "1, Tesla T4, 15360, 0, 14912, 580.178.04"
+    ]
+  }
+}

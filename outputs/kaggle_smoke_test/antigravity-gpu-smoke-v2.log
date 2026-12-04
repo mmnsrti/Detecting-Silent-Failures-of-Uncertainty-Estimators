@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":10.130059569,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.130124469,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.130131757,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.13013638,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.812865339,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.81289557,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.812902957,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.812911742,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.059451697,"data":"SMOKE_TEST_RESULT: {\n"}
+,{"stream_name":"stdout","time":21.05952254,"data":"  \"python_version\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":21.05953258,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":21.059537665,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":21.059541863,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":21.059545787,"data":"  \"devices\": [\n"}
+,{"stream_name":"stdout","time":21.059549739,"data":"    {\n"}
+,{"stream_name":"stdout","time":21.059555629,"data":"      \"index\": 0,\n"}
+,{"stream_name":"stdout","time":21.059576672,"data":"      \"name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":21.059581722,"data":"      \"vram_bytes\": 15636037632,\n"}
+,{"stream_name":"stdout","time":21.059586421,"data":"      \"vram_gb\": 14.56,\n"}
+,{"stream_name":"stdout","time":21.059590417,"data":"      \"compute_capability\": [\n"}
+,{"stream_name":"stdout","time":21.059594043,"data":"        7,\n"}
+,{"stream_name":"stdout","time":21.059597631,"data":"        5\n"}
+,{"stream_name":"stdout","time":21.059601261,"data":"      ]\n"}
+,{"stream_name":"stdout","time":21.059616257,"data":"    },\n"}
+,{"stream_name":"stdout","time":21.059619855,"data":"    {\n"}
+,{"stream_name":"stdout","time":21.059623271,"data":"      \"index\": 1,\n"}
+,{"stream_name":"stdout","time":21.059626849,"data":"      \"name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":21.059630539,"data":"      \"vram_bytes\": 15636037632,\n"}
+,{"stream_name":"stdout","time":21.059634144,"data":"      \"vram_gb\": 14.56,\n"}
+,{"stream_name":"stdout","time":21.059637712,"data":"      \"compute_capability\": [\n"}
+,{"stream_name":"stdout","time":21.059641667,"data":"        7,\n"}
+,{"stream_name":"stdout","time":21.059646302,"data":"        5\n"}
+,{"stream_name":"stdout","time":21.059650554,"data":"      ]\n"}
+,{"stream_name":"stdout","time":21.05965479,"data":"    }\n"}
+,{"stream_name":"stdout","time":21.059658167,"data":"  ],\n"}
+,{"stream_name":"stdout","time":21.059661788,"data":"  \"matmul_ok\": true,\n"}
+,{"stream_name":"stdout","time":21.059665761,"data":"  \"nvidia_smi\": \"0, Tesla T4, 15360 MiB, 580.178.04\\n1, Tesla T4, 15360 MiB, 580.178.04\",\n"}
+,{"stream_name":"stdout","time":21.059670176,"data":"  \"torch_version\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":21.059675124,"data":"  \"matmul_sum\": 22234.865234375\n"}
+,{"stream_name":"stdout","time":21.059678904,"data":"}\n"}
+,{"stream_name":"stderr","time":26.800011105,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":26.80004424,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26.967573203,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26.967599111,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27.804176773000002,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27.882102949,"data":"[NbConvertApp] Writing 5090 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30.668704723,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31.218462242,"data":"[NbConvertApp] Writing 284231 bytes to __results__.html\n"}
+]

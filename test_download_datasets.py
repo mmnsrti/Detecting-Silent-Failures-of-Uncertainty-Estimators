@@ -2,7 +2,7 @@
 Unit and integration tests for dataset downloading, validation, and offline reading.
 """
 
-import os
+import hashlib
 import shutil
 import tempfile
 from pathlib import Path
@@ -10,6 +10,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import pytest
 
+import download_datasets
 from download_datasets import (
     DATASET_CONFIGS,
     DATASETS_ROOT,
@@ -121,40 +122,65 @@ def test_idempotent_execution():
             assert file_info["num_rows"] > 0
 
 
-def test_corrupt_file_auto_recovery():
-    """Verify that if a local file is corrupted, re-running recovers it cleanly."""
-    target_file = (
-        DATASETS_ROOT
-        / "arc_challenge"
-        / "ARC-Challenge"
-        / "validation-00000-of-00001.parquet"
+def test_corrupt_file_auto_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Verify corrupted parquet auto-recovery using isolated temporary fixtures without modifying real datasets/."""
+    real_val = DATASETS_ROOT / "arc_challenge" / "ARC-Challenge" / "validation-00000-of-00001.parquet"
+    real_sha_before = hashlib.sha256(real_val.read_bytes()).hexdigest()
+
+    pristine = tmp_path / "pristine"
+    work = tmp_path / "datasets"
+    arc_splits = dict(download_datasets.DATASET_CONFIGS["ARC-Challenge"]["splits"])
+
+    for rel_path in arc_splits.values():
+        src = DATASETS_ROOT / "arc_challenge" / rel_path
+        for root in (pristine, work):
+            dst = root / "arc_challenge" / rel_path
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+
+    monkeypatch.setattr(download_datasets, "DATASETS_ROOT", work)
+    monkeypatch.setattr(
+        download_datasets,
+        "DATASET_CONFIGS",
+        {
+            "ARC-Challenge": {
+                "repo_id": "allenai/ai2_arc",
+                "target_dir": work / "arc_challenge",
+                "splits": arc_splits,
+            }
+        },
     )
-    backup_file = target_file.with_suffix(".parquet.testbak")
-    shutil.copy2(target_file, backup_file)
 
-    try:
-        # Corrupt data page inside target file
-        with open(target_file, "r+b") as f:
-            f.seek(1000)
-            f.write(b"\xff" * 100)
+    calls = []
 
-        assert not is_file_valid_parquet(target_file)
+    def fake_hf_hub_download(repo_id, filename, repo_type, local_dir, force_download):
+        calls.append((repo_id, filename, repo_type, force_download))
+        dst = Path(local_dir) / filename
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pristine / "arc_challenge" / filename, dst)
+        return str(dst)
 
-        # Run download_and_verify_all to trigger auto-recovery
-        report = download_and_verify_all()
-        assert report["ARC-Challenge"]["success"] is True
+    monkeypatch.setattr(download_datasets, "hf_hub_download", fake_hf_hub_download)
 
-        # Check that the target file was repaired
-        val_info = next(
-            f for f in report["ARC-Challenge"]["files"] if f["split"] == "validation"
-        )
-        assert val_info["status"] == "Downloaded successfully"
-        assert val_info["readable_offline"] is True
-        assert val_info["num_rows"] == 299
+    work_val = work / "arc_challenge" / arc_splits["validation"]
+    with open(work_val, "r+b") as f:
+        f.seek(1000)
+        f.write(b"\xff" * 100)
 
-        # Confirm PyArrow and Pandas can read the repaired file
-        tbl = pq.read_table(str(target_file))
-        assert tbl.num_rows == 299
-    finally:
-        if backup_file.exists():
-            backup_file.unlink()
+    assert not is_file_valid_parquet(work_val)
+
+    report = download_datasets.download_and_verify_all()
+    assert report["ARC-Challenge"]["success"] is True
+
+    by_split = {f["split"]: f for f in report["ARC-Challenge"]["files"]}
+    assert by_split["validation"]["status"] == "Downloaded successfully"
+    assert by_split["validation"]["readable_offline"] is True
+    assert by_split["validation"]["num_rows"] == 299
+    assert by_split["train"]["status"] == "Skipped (Already exists and valid)"
+    assert by_split["test"]["status"] == "Skipped (Already exists and valid)"
+    assert len(calls) == 1
+    assert calls[0][1] == arc_splits["validation"]
+
+    tbl = pq.read_table(str(work_val))
+    assert tbl.num_rows == 299
+    assert hashlib.sha256(real_val.read_bytes()).hexdigest() == real_sha_before

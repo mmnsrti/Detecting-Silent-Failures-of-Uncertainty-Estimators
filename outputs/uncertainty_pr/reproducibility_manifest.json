@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-04T20:37:37.409759+00:00",
+  "stage": "development_audit_dev1000_train_splits_only",
+  "validation_and_test_splits_status": "UNTOUCHED_AND_ISOLATED",
+  "llm_inference_executed_here": false,
+  "llm_source_experiment": {
+    "experiment_name": "qwen3_4b_dev1000",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision_sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "dtype": "torch.float16",
+    "quantization": null,
+    "attn_implementation": "eager",
+    "n_samples": 1000,
+    "class_distribution": {
+      "correct_0": 826,
+      "incorrect_1": 174
+    },
+    "domain_counts": {
+      "CommonsenseQA": 500,
+      "ARC-Challenge": 500
+    }
+  },
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "pyarrow": "23.0.1"
+  },
+  "random_seed": 42,
+  "feature_counts": {
+    "structural": 6,
+    "blackbox": 12,
+    "greybox": 19,
+    "whitebox": 29,
+    "combined": 65,
+    "combined_no_optcount": 64
+  },
+  "hyperparameter_policies": {
+    "holdout_5fold_crossdomain": "inner_3fold_stratified_cv_on_training_fold_only",
+    "random_subsampling_bootstrap_loo_learning_curve": {
+      "policy": "a_priori_defaults_zero_heldout_tuning",
+      "params": {
+        "DiscreteNBC": {
+          "n_bins": 4,
+          "alpha": 1.0,
+          "uniform_prior": true
+        },
+        "TAN_BBN": {
+          "n_bins": 4,
+          "alpha": 1.0,
+          "uniform_prior": true
+        },
+        "LinearSVM": {
+          "C": 1.0
+        },
+        "RBF_SVM": {
+          "C": 1.0,
+          "gamma": "scale"
+        }
+      }
+    }
+  },
+  "input_hashes_sha256": {
+    "dev1000_targets_parquet": "9f4052209d3ed8817147641c6f80ffa1e44d867f4fddb5e66f4c60889dc2eaed",
+    "uncertainty_features_clean_parquet": "389007b66830dac27e192e97e8003b312a857471f54bc4535ee647469e51e099"
+  }
+}

@@ -1,0 +1,5 @@
+feature_set,n_bins,n_train,n_train_y1,n_active_features,root_feature,total_cpt_cells,zero_cells_all,zero_frac_all,total_cells_y1,zero_cells_y1,zero_frac_y1,median_cell_count_y1,max_cell_count_y1
+greybox,3,800,139,19,gb_second_prob,308,107,0.3474025974025974,154,63,0.4090909090909091,3.0,108
+greybox,4,800,139,19,gb_greedy_ans_tok_entropy,544,237,0.43566176470588236,272,132,0.4852941176470588,1.0,97
+combined,3,800,139,65,gb_second_prob,1080,222,0.20555555555555555,540,129,0.2388888888888889,9.0,133
+combined,4,800,139,65,gb_greedy_ans_tok_entropy,1812,479,0.2643487858719647,906,267,0.2947019867549669,4.0,133

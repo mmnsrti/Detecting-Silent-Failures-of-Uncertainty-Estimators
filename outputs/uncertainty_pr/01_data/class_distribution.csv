@@ -1,0 +1,3 @@
+dataset,total,correct_0,incorrect_1,error_rate
+ARC-Challenge,500,446,54,0.108
+CommonsenseQA,500,380,120,0.24

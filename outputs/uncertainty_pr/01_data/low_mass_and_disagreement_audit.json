@@ -1,0 +1,15 @@
+{
+  "low_mass_lt_0_1_count": 19,
+  "low_mass_error_rate": 0.3157894736842105,
+  "normal_mass_error_rate": 0.1712538226299694,
+  "option_mass_min": 3.222866599562722e-06,
+  "option_mass_p05": 0.20355558270065782,
+  "option_mass_median": 0.8009075036351943,
+  "disagree_count": 19,
+  "disagree_by_dataset": {
+    "CommonsenseQA": 16,
+    "ARC-Challenge": 3
+  },
+  "disagree_error_rate": 0.7368421052631579,
+  "agree_error_rate": 0.16309887869520898
+}

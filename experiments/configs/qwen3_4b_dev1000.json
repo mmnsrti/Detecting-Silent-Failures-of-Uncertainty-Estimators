@@ -1,0 +1,37 @@
+{
+  "experiment_name": "qwen3_4b_dev1000",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "pinned_runtime": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+  },
+  "dtype": "float16",
+  "quantization": null,
+  "attn_implementation": "eager",
+  "seed": 42,
+  "n_per_dataset": 500,
+  "k_stochastic_samples": 10,
+  "max_new_tokens": 48,
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "checkpoint_every": 10,
+  "max_runtime_seconds": 2400,
+  "kaggle_timeout_seconds": 2700,
+  "threshold_grid": [0.5, 0.7, 0.8, 0.9, 0.95],
+  "datasets": {
+    "CommonsenseQA": {
+      "split": "train",
+      "parquet_path": "datasets/commonsense_qa/data/train-00000-of-00001.parquet"
+    },
+    "ARC-Challenge": {
+      "split": "train",
+      "parquet_path": "datasets/arc_challenge/ARC-Challenge/train-00000-of-00001.parquet"
+    }
+  }
+}

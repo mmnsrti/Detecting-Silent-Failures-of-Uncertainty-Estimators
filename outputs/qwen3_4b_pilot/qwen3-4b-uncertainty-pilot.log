@@ -1,0 +1,52 @@
+[{"stream_name":"stderr","time":12.39749421,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.397537686,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.397556511,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.397560786,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.116684229,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.116715467,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.116734037,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.116738314,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":60.806902156,"data":"Loading tokenizer \u0026 FP16 model: Qwen/Qwen3-4B-Instruct-2507\n"}
+,{"stream_name":"stderr","time":60.872679338,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":60.87270171,"data":"\n"}
+,{"stream_name":"stderr","time":60.872706719,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":63.509382305,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":63.509409785,"data":"\n"}
+,{"stream_name":"stderr","time":63.509418321,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":112.420104863,"data":"Loaded Qwen/Qwen3-4B-Instruct-2507 in 51.6s | dtype=torch.float16 | VRAM alloc=7.49GB | layers=36, heads=32, items=40\n"}
+,{"stream_name":"stdout","time":115.896110512,"data":"[1/40] CommonsenseQA__validation__00 | BB=B(0.95) GB=E(p=0.734, mass=0.632) gold=E | 3.47s\n"}
+,{"stream_name":"stdout","time":122.6096754,"data":"[5/40] CommonsenseQA__validation__04 | BB=D(0.95) GB=D(p=1.000, mass=0.995) gold=D | 1.67s\n"}
+,{"stream_name":"stdout","time":131.524920053,"data":"[10/40] CommonsenseQA__validation__09 | BB=E(1.0) GB=E(p=0.996, mass=0.810) gold=D | 2.04s\n"}
+,{"stream_name":"stdout","time":140.141458574,"data":"[15/40] CommonsenseQA__validation__14 | BB=C(0.95) GB=C(p=1.000, mass=0.945) gold=C | 1.68s\n"}
+,{"stream_name":"stdout","time":149.008598184,"data":"[20/40] CommonsenseQA__validation__19 | BB=B(0.95) GB=B(p=1.000, mass=0.747) gold=B | 1.97s\n"}
+,{"stream_name":"stdout","time":157.755209235,"data":"[25/40] ARC-Challenge__validation__04 | BB=B(0.95) GB=B(p=0.999, mass=0.891) gold=B | 1.66s\n"}
+,{"stream_name":"stdout","time":166.953748185,"data":"[30/40] ARC-Challenge__validation__09 | BB=A(0.95) GB=A(p=1.000, mass=0.980) gold=A | 2.00s\n"}
+,{"stream_name":"stdout","time":175.791415371,"data":"[35/40] ARC-Challenge__validation__14 | BB=A(0.95) GB=A(p=0.996, mass=0.080) gold=A | 1.77s\n"}
+,{"stream_name":"stdout","time":185.127346784,"data":"[40/40] ARC-Challenge__validation__19 | BB=C(0.95) GB=C(p=1.000, mass=0.973) gold=C | 2.02s\n"}
+,{"stream_name":"stdout","time":185.259938309,"data":"PILOT_SUMMARY: {\n"}
+,{"stream_name":"stdout","time":185.259966318,"data":"  \"items_completed\": 40,\n"}
+,{"stream_name":"stdout","time":185.25997285,"data":"  \"peak_allocated_vram_gb\": 7.652,\n"}
+,{"stream_name":"stdout","time":185.259978074,"data":"  \"gen_tokens_per_sec\": 28.78,\n"}
+,{"stream_name":"stdout","time":185.260003037,"data":"  \"total_wall_seconds\": 124.67,\n"}
+,{"stream_name":"stdout","time":185.260006288,"data":"  \"access_verification\": {\n"}
+,{"stream_name":"stdout","time":185.260008955,"data":"    \"blackbox_ok\": true,\n"}
+,{"stream_name":"stdout","time":185.260011661,"data":"    \"greybox_ok\": true,\n"}
+,{"stream_name":"stdout","time":185.260014383,"data":"    \"whitebox_hidden_states_ok\": true,\n"}
+,{"stream_name":"stdout","time":185.260017063,"data":"    \"whitebox_mlp_activations_ok\": true,\n"}
+,{"stream_name":"stdout","time":185.260019706,"data":"    \"whitebox_attentions_ok\": true,\n"}
+,{"stream_name":"stdout","time":185.260022359,"data":"    \"tokenizer_variants_seen\": {\n"}
+,{"stream_name":"stdout","time":185.2600252,"data":"      \"space_prefixed\": 40\n"}
+,{"stream_name":"stdout","time":185.260027909,"data":"    }\n"}
+,{"stream_name":"stdout","time":185.260030426,"data":"  },\n"}
+,{"stream_name":"stdout","time":185.260032908,"data":"  \"overall_bb_acc\": 0.825,\n"}
+,{"stream_name":"stdout","time":185.260035665,"data":"  \"overall_gb_acc\": 0.85\n"}
+,{"stream_name":"stdout","time":185.260038288,"data":"}\n"}
+,{"stream_name":"stderr","time":191.177071785,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":191.177100552,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":191.349096904,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":191.349121466,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":192.162211917,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":192.248104216,"data":"[NbConvertApp] Writing 215527 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":194.709247221,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":195.456115027,"data":"[NbConvertApp] Writing 675274 bytes to __results__.html\n"}
+]

@@ -1,0 +1,12 @@
+Detecting Silent Failures of Uncertainty Estimators Under Distribution Shift
+Copyright 2026 the repository authors (mmnsrti)
+
+Original source code, original notebook code and markdown, experiment scripts,
+tests, and documentation authored in this repository are licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+This Apache-2.0 license applies ONLY to original material authored in this
+repository. Third-party datasets, model outputs/derived representations, and
+external reference documents retain their own respective licenses and terms
+and are NOT relicensed under Apache-2.0. See THIRD_PARTY_NOTICES.md for full
+attribution, license texts, and scope boundaries.

@@ -1,0 +1,28 @@
+{
+  "experiment_name": "qwen3_4b_pilot",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "dtype": "float16",
+  "quantization": null,
+  "attn_implementation": "eager",
+  "seed": 42,
+  "n_per_dataset": 20,
+  "k_stochastic_samples": 3,
+  "max_new_tokens": 96,
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "max_runtime_seconds": 1500,
+  "kaggle_timeout_seconds": 1800,
+  "datasets": {
+    "CommonsenseQA": {
+      "split": "validation",
+      "parquet_path": "datasets/commonsense_qa/data/validation-00000-of-00001.parquet"
+    },
+    "ARC-Challenge": {
+      "split": "validation",
+      "parquet_path": "datasets/arc_challenge/ARC-Challenge/validation-00000-of-00001.parquet"
+    }
+  }
+}

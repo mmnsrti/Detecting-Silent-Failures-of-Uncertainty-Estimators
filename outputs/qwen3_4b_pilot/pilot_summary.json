@@ -1,0 +1,126 @@
+{
+  "experiment_name": "qwen3_4b_pilot",
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "dtype": "torch.float16",
+  "quantization": null,
+  "attn_implementation": "eager",
+  "transformers_version": "5.20.2",
+  "torch_version": "2.11.0+cu130",
+  "python_version": "3.13.16",
+  "gpu": {
+    "device_count": 2,
+    "primary_device_name": "Tesla T4",
+    "primary_total_vram_gb": 14.56219482421875,
+    "vram_after_load_allocated_gb": 7.492448806762695,
+    "vram_after_load_reserved_gb": 7.49609375,
+    "peak_allocated_vram_gb": 7.652345657348633,
+    "peak_reserved_vram_gb": 7.822265625,
+    "nvidia_smi_before": {
+      "ok": true,
+      "lines": [
+        "0, Tesla T4, 15360, 3, 14909, 580.178.04",
+        "1, Tesla T4, 15360, 3, 14909, 580.178.04"
+      ],
+      "stderr": ""
+    },
+    "nvidia_smi_after_load": {
+      "ok": true,
+      "lines": [
+        "0, Tesla T4, 15360, 7781, 7131, 580.178.04",
+        "1, Tesla T4, 15360, 3, 14909, 580.178.04"
+      ],
+      "stderr": ""
+    },
+    "nvidia_smi_end": {
+      "ok": true,
+      "lines": [
+        "0, Tesla T4, 15360, 7841, 7071, 580.178.04",
+        "1, Tesla T4, 15360, 3, 14909, 580.178.04"
+      ],
+      "stderr": ""
+    }
+  },
+  "throughput": {
+    "items_completed": 40,
+    "items_requested": 40,
+    "model_load_seconds": 51.576970510000024,
+    "total_wall_seconds": 124.670135361,
+    "total_gen_tokens": 1959,
+    "total_gen_seconds": 68.075492193,
+    "gen_tokens_per_sec": 28.776876037062838,
+    "mean_probe_seconds": 0.06943358737500205,
+    "mean_item_seconds": 1.8173852180499979
+  },
+  "access_verification": {
+    "blackbox_ok": true,
+    "greybox_ok": true,
+    "whitebox_hidden_states_ok": true,
+    "whitebox_mlp_activations_ok": true,
+    "whitebox_attentions_ok": true,
+    "tokenizer_variants_seen": {
+      "space_prefixed": 40
+    }
+  },
+  "overall": {
+    "count": 40,
+    "bb_greedy_accuracy": 0.825,
+    "bb_majority_accuracy": 0.825,
+    "gb_argmax_accuracy": 0.85,
+    "bb_answer_parse_rate": 1.0,
+    "bb_confidence_parse_rate": 1.0,
+    "mean_verbal_confidence": 0.9585000000000001,
+    "mean_consistency_majority": 1.0,
+    "mean_gb_max_prob": 0.9713554782592281,
+    "mean_gb_entropy": 0.06147699697844984,
+    "mean_gb_prob_margin": 0.9431994225885557,
+    "mean_gb_option_mass_in_vocab": 0.9044145701277486,
+    "auroc_bb_verbal_conf": 0.6515151515151515,
+    "auroc_bb_consistency": 0.5,
+    "auroc_gb_max_prob": 0.803921568627451,
+    "auroc_gb_margin": 0.803921568627451,
+    "auroc_gb_neg_entropy": 0.7990196078431373,
+    "ece_gb_max_prob": 0.14844875764262647
+  },
+  "by_dataset": {
+    "ARC-Challenge": {
+      "count": 20,
+      "bb_greedy_accuracy": 0.85,
+      "bb_majority_accuracy": 0.85,
+      "gb_argmax_accuracy": 0.85,
+      "bb_answer_parse_rate": 1.0,
+      "bb_confidence_parse_rate": 1.0,
+      "mean_verbal_confidence": 0.9644999999999998,
+      "mean_consistency_majority": 1.0,
+      "mean_gb_max_prob": 0.9583988335490844,
+      "mean_gb_entropy": 0.08269522982140184,
+      "mean_gb_prob_margin": 0.9177518706981574,
+      "mean_gb_option_mass_in_vocab": 0.9006678723239215,
+      "auroc_bb_verbal_conf": 0.803921568627451,
+      "auroc_bb_consistency": 0.5,
+      "auroc_gb_max_prob": 0.9411764705882353,
+      "auroc_gb_margin": 0.9411764705882353,
+      "auroc_gb_neg_entropy": 0.9411764705882353,
+      "ece_gb_max_prob": 0.1359854326980355
+    },
+    "CommonsenseQA": {
+      "count": 20,
+      "bb_greedy_accuracy": 0.8,
+      "bb_majority_accuracy": 0.8,
+      "gb_argmax_accuracy": 0.85,
+      "bb_answer_parse_rate": 1.0,
+      "bb_confidence_parse_rate": 1.0,
+      "mean_verbal_confidence": 0.9524999999999999,
+      "mean_consistency_majority": 1.0,
+      "mean_gb_max_prob": 0.9843121229693717,
+      "mean_gb_entropy": 0.040258764135497845,
+      "mean_gb_prob_margin": 0.9686469744789539,
+      "mean_gb_option_mass_in_vocab": 0.9081612679315756,
+      "auroc_bb_verbal_conf": 0.5234375,
+      "auroc_bb_consistency": 0.5,
+      "auroc_gb_max_prob": 0.5294117647058824,
+      "auroc_gb_margin": 0.5294117647058824,
+      "auroc_gb_neg_entropy": 0.5294117647058824,
+      "ece_gb_max_prob": 0.16091208258721765
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "n_samples": 1000,
+  "class_counts": {
+    "correct_0": 826,
+    "incorrect_1": 174
+  },
+  "error_rate": 0.174,
+  "by_dataset": {
+    "ARC-Challenge": {
+      "n": 500,
+      "correct_0": 446,
+      "incorrect_1": 54,
+      "error_rate": 0.108
+    },
+    "CommonsenseQA": {
+      "n": 500,
+      "correct_0": 380,
+      "incorrect_1": 120,
+      "error_rate": 0.24
+    }
+  },
+  "group_feature_counts": {
+    "structural": 6,
+    "blackbox": 12,
+    "greybox": 19,
+    "whitebox": 29,
+    "combined": 65,
+    "combined_no_optcount": 64
+  },
+  "excluded_constant_features": [
+    "bb_greedy_parse_ok",
+    "bb_confidence_parse_ok",
+    "bb_valid_sample_rate",
+    "wb_hs_l0_norm"
+  ],
+  "excluded_complement_features": [
+    "bb_inv_sample_entropy",
+    "gb_neg_norm_entropy"
+  ],
+  "excluded_duplicate_in_combined": [
+    "wb_probe_seq_len"
+  ],
+  "low_option_mass_lt_0_1_count": 19,
+  "ref_argmax_disagreement_count": 19,
+  "anti_leakage_passed": true
+}

@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Frozen artifacts and raw data: never convert bytes
+outputs/** -text
+datasets/** binary
+*.parquet binary
+*.npz binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
