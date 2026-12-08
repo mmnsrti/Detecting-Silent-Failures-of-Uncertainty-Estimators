@@ -1,6 +1,10 @@
 # Detecting Silent Failures of Uncertainty Estimators Under Distribution Shift
 
-**Pattern Recognition Course Project — Frozen Academic Submission (`v1.0.0-pr-course-submission` candidate)**
+[![Offline Verification CI](https://github.com/mmnsrti/Detecting-Silent-Failures-of-Uncertainty-Estimators/actions/workflows/ci.yml/badge.svg)](https://github.com/mmnsrti/Detecting-Silent-Failures-of-Uncertainty-Estimators/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.0.0--pr--course--submission-green.svg)](https://github.com/mmnsrti/Detecting-Silent-Failures-of-Uncertainty-Estimators/releases/tag/v1.0.0-pr-course-submission)
+
+**Pattern Recognition Course Project — Academic Release (`v1.0.0-pr-course-submission`)**
 
 This repository contains **two clearly separated experimental tracks** built around `CommonsenseQA` and `ARC-Challenge`:
 
@@ -15,14 +19,14 @@ This repository contains **two clearly separated experimental tracks** built aro
 
 The revised assignments are organized in the exact sequence of the professor's Pattern Recognition course requirements and Lecture 7:
 
-| Course Sequence | Course Topic | Executed Notebook & Artifact Directory | Summary of What Was Implemented |
+| Course Sequence | Course Topic | Executed Notebook, Report PDF & Artifact Directory | Summary of What Was Implemented |
 |---|---|---|---|
-| **1. Assignment 1** | Numerical Dataset Preparation | [01_prepare_uncertainty_features.ipynb](notebooks/uncertainty_pr/01_prepare_uncertainty_features.ipynb) → [01_data/](outputs/uncertainty_pr/01_data/) | 1-to-1 `sample_uid` join across `1,000` dev items, `0` nulls, anti-leakage removal of gold NLL / correctness / dataset-ID features, export of `65` clean combined scalar features (`64` excluding `option_count`), edge-case audits (`low_option_mass < 0.10`, `gb_matches_ref == 0`). |
-| **2. Assignment 2** | Statistical Analysis & Distributions | [02_statistics_and_normalization.ipynb](notebooks/uncertainty_pr/02_statistics_and_normalization.ipynb) (Sections 1–2) → [02_stats_norm/](outputs/uncertainty_pr/02_stats_norm/) | Min, Max, Range, Q1–Q4 (Median/IQR), Mean, Variance, SD; Empirical Rule (`±1σ/2σ/3σ` vs. `68.27%/95.45%/99.73%`); `y=0` vs. `y=1` Cohen's $d$, Mann–Whitney $U$, and normal-overlay histograms. |
-| **3. Assignment 3** | Three Normalizations | [02_statistics_and_normalization.ipynb](notebooks/uncertainty_pr/02_statistics_and_normalization.ipynb) (Section 3) → [02_stats_norm/](outputs/uncertainty_pr/02_stats_norm/) | Min-Max, Z-Score, and Decimal Scaling ($v' = v / 10^j$) fitted strictly on the 80% stratified training split (`n=800`) and applied to the 20% test split (`n=200`), plus collinearity diagnostics (`\|r\| \ge 0.98`). |
-| **4. Assignment 4** | Pearson Correlation, Discretization, NBC & TAN BBN | [03_uncertainty_classification.ipynb](notebooks/uncertainty_pr/03_uncertainty_classification.ipynb) → [03_classification/](outputs/uncertainty_pr/03_classification/) | Training-split Pearson correlation matrix & heatmap, inside-fold quantile discretization, Laplace-smoothed Discrete NBC, Conditional Mutual Information (CMI) MST TAN BBN (`tan_structure.png`), feature-group ablation, TAN CPT sparsity audit, and difficult-subgroup recall checks. |
+| **1. Assignment 1** | Numerical Dataset Preparation | [01_prepare_uncertainty_features.ipynb](notebooks/uncertainty_pr/01_prepare_uncertainty_features.ipynb) · [Step 1 PDF](docs/pr/Step_1_Pattern_Recognition_Revised.pdf) → [01_data/](outputs/uncertainty_pr/01_data/) | 1-to-1 `sample_uid` join across `1,000` dev items, `0` nulls, anti-leakage removal of gold NLL / correctness / dataset-ID features, export of `65` clean combined scalar features (`64` excluding `option_count`), edge-case audits (`low_option_mass < 0.10`, `gb_matches_ref == 0`). |
+| **2. Assignment 2** | Statistical Analysis & Distributions | [02_statistics_and_normalization.ipynb](notebooks/uncertainty_pr/02_statistics_and_normalization.ipynb) (Sections 1–2) · [Step 2 PDF](docs/pr/Step_2_Pattern_Recognition_Revised.pdf) → [02_stats_norm/](outputs/uncertainty_pr/02_stats_norm/) | Min, Max, Range, Q1–Q4 (Median/IQR), Mean, Variance, SD; Empirical Rule (`±1σ/2σ/3σ` vs. `68.27%/95.45%/99.73%`); `y=0` vs. `y=1` Cohen's $d$, Mann–Whitney $U$, and normal-overlay histograms. |
+| **3. Assignment 3** | Three Normalizations | [02_statistics_and_normalization.ipynb](notebooks/uncertainty_pr/02_statistics_and_normalization.ipynb) (Section 3) · [Step 2 PDF](docs/pr/Step_2_Pattern_Recognition_Revised.pdf) → [02_stats_norm/](outputs/uncertainty_pr/02_stats_norm/) | Min-Max, Z-Score, and Decimal Scaling ($v' = v / 10^j$) fitted strictly on the 80% stratified training split (`n=800`) and applied to the 20% test split (`n=200`), plus collinearity diagnostics (`\|r\| \ge 0.98`). |
+| **4. Assignment 4** | Pearson Correlation, Discretization, NBC & TAN BBN | [03_uncertainty_classification.ipynb](notebooks/uncertainty_pr/03_uncertainty_classification.ipynb) · [Step 3 PDF](docs/pr/Step_3_Pattern_Recognition_Revised.pdf) → [03_classification/](outputs/uncertainty_pr/03_classification/) | Training-split Pearson correlation matrix & heatmap, inside-fold quantile discretization, Laplace-smoothed Discrete NBC, Conditional Mutual Information (CMI) MST TAN BBN (`tan_structure.png`), feature-group ablation, TAN CPT sparsity audit, and difficult-subgroup recall checks. |
 | **5. Assignment 5** | Linear & RBF SVM Classification | [03_uncertainty_classification.ipynb](notebooks/uncertainty_pr/03_uncertainty_classification.ipynb) & [04_model_evaluation_and_comparison.ipynb](notebooks/uncertainty_pr/04_model_evaluation_and_comparison.ipynb) | Leak-free `DropZeroVarianceTransformer -> StandardScaler -> SVC` pipelines (`class_weight="balanced"`) with inner 3-fold tuning of `C` and `gamma`, compared against `MajorityBaseline`, single-score baselines, `DiscreteNBC`, and `TAN_BBN`. |
-| **6. Lecture 7** | Comprehensive Evaluation, Cross-Domain Shift & Selective Risk-Coverage | [04_model_evaluation_and_comparison.ipynb](notebooks/uncertainty_pr/04_model_evaluation_and_comparison.ipynb) → [04_evaluation/](outputs/uncertainty_pr/04_evaluation/) | Stratified Holdout (`80/20`), `5-Fold Nested CV` (`n=1,000`), `Random Subsampling ×20`, `Bootstrap (B=100)`, `Exact LOO (n=1,000)`, `Learning Curves`, `ROC/AUROC`, `Confusion Matrices`, `Cross-Domain (CSQA ↔ ARC)`, separated `Source-Calibrated` vs. `Retrospective Matched-Coverage` selective evaluation, `Paired Bootstrap (B=2,000)` vs. Probability Margin, and [reproducibility_manifest.json](outputs/uncertainty_pr/reproducibility_manifest.json). |
+| **6. Lecture 7** | Comprehensive Evaluation, Cross-Domain Shift & Selective Risk-Coverage | [04_model_evaluation_and_comparison.ipynb](notebooks/uncertainty_pr/04_model_evaluation_and_comparison.ipynb) · [Step 4 PDF](docs/pr/Step_4_Pattern_Recognition_Revised.pdf) → [04_evaluation/](outputs/uncertainty_pr/04_evaluation/) | Stratified Holdout (`80/20`), `5-Fold Nested CV` (`n=1,000`), `Random Subsampling ×20`, `Bootstrap (B=100)`, `Exact LOO (n=1,000)`, `Learning Curves`, `ROC/AUROC`, `Confusion Matrices`, `Cross-Domain (CSQA ↔ ARC)`, separated `Source-Calibrated` vs. `Retrospective Matched-Coverage` selective evaluation, `Paired Bootstrap (B=2,000)` vs. Probability Margin, and [reproducibility_manifest.json](outputs/uncertainty_pr/reproducibility_manifest.json). |
 
 Full item-by-item verification is recorded in [docs/assignment_compliance_checklist.md](docs/assignment_compliance_checklist.md).
 
@@ -98,7 +102,36 @@ pytest -v experiments/tests/ test_notebooks_execution.py test_download_datasets.
 ```
 All unit, integration, dataset-recovery (via isolated `tmp_path` fixtures), notebook-regeneration, audit-recalculation, and release-hygiene tests run completely offline without touching `datasets/` or triggering network calls.
 
+## Repository Structure
+
+```text
+├── .github/workflows/ci.yml           # Offline verification CI (Python 3.13 + requirements-lock.txt)
+├── .gitattributes / .gitignore        # Cross-platform line endings & secret/cache exclusions
+├── CITATION.cff / LICENSE / NOTICE / THIRD_PARTY_NOTICES.md
+├── README.md / CHANGELOG.md / REPRODUCIBILITY.md
+├── requirements.txt / requirements-lock.txt
+├── datasets/                          # Preserved raw CommonsenseQA (MIT) & ARC-Challenge (CC BY-SA 4.0) Parquet
+├── notebooks/
+│   ├── 01..05*.ipynb                  # Track A: Original dataset-source classification baseline (untouched)
+│   └── uncertainty_pr/                # Track B: Revised LLM error-detection notebooks (01..04)
+├── experiments/
+│   ├── pr_uncertainty/                # Modular data loader, NBC/TAN/SVM models, Lecture 7 evaluation & builder
+│   ├── configs/                       # Deterministic pilot & dev1000 sample manifests
+│   └── tests/                         # Unit, audit recalculation, regeneration & release-hygiene tests
+├── kaggle/                            # Kaggle GPU execution notebooks & job manager
+├── outputs/
+│   ├── charts/, classification*, svm_classification/  # Preserved Track A outputs
+│   ├── kaggle_smoke_test/, qwen3_4b_pilot/, qwen3_4b_dev1000/  # Upstream LLM extraction artifacts
+│   └── uncertainty_pr/                # Audited Track B metrics, predictions, figures & manifest
+└── docs/
+    ├── README.md                      # Categorized documentation index
+    ├── pr/                            # Final revised course PDFs (Step_1..Step_4_Pattern_Recognition_Revised.pdf)
+    └── *.md / *.docx / *.pdf          # Audit reports, compliance checklist, submission & release guides
+```
+
 ### Key Guides & Reports
+- [docs/README.md](docs/README.md) — Categorized index of all reports and revised course PDFs
+- [CITATION.cff](CITATION.cff) — Machine-readable citation metadata
 - [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — Exact environments, checksums, and verification vs. regeneration policy
 - [CHANGELOG.md](CHANGELOG.md) — Versioned change log (`1.0.0-pr-course-submission`)
 - [docs/academic_submission_guide.md](docs/academic_submission_guide.md) — Instructor / reviewer submission guide & release checklist

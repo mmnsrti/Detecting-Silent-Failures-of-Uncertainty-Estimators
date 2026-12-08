@@ -2,7 +2,14 @@
 
 All notable changes for the Pattern Recognition course project release are recorded here.
 
-## [1.0.0-pr-course-submission] - 2026-12-05 (Prepared — Pending Commit Approval)
+## [Unreleased]
+
+### Added & Changed
+- Added [CITATION.cff](CITATION.cff), GitHub Actions offline verification workflow [.github/workflows/ci.yml](.github/workflows/ci.yml), and categorized documentation index [docs/README.md](docs/README.md).
+- Integrated revised Pattern Recognition course report PDFs (`docs/pr/Step_1..4_Pattern_Recognition_Revised.pdf`) into [README.md](README.md), [docs/academic_submission_guide.md](docs/academic_submission_guide.md), [docs/experiment_index.md](docs/experiment_index.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Added concise Repository Structure diagram and status badges to [README.md](README.md).
+
+## [1.0.0-pr-course-submission] - 2026-12-05 (Commit `9954bf9`)
 
 ### Added
 - **Revised LLM Error-Detection Pipeline (`notebooks/uncertainty_pr/01–04` & `experiments/pr_uncertainty/`):**

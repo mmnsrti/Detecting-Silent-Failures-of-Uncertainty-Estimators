@@ -56,10 +56,11 @@ Shared pure-Python package: `experiments/pr_uncertainty/{__init__.py, data_loade
 
 | Category | Files |
 |---|---|
-| **Licensing & Release Metadata** | `LICENSE` (`Apache-2.0`), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `.gitattributes`, `requirements.txt`, `requirements-lock.txt`, `REPRODUCIBILITY.md`, `CHANGELOG.md` |
+| **Licensing, CI & Release Metadata** | `LICENSE` (`Apache-2.0`), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `CITATION.cff`, `.github/workflows/ci.yml`, `.gitattributes`, `requirements.txt`, `requirements-lock.txt`, `REPRODUCIBILITY.md`, `CHANGELOG.md` |
+| **Revised Course Assignment PDFs (`docs/pr/`)** | `docs/pr/{Step_1_Pattern_Recognition_Revised.pdf, Step_2_Pattern_Recognition_Revised.pdf, Step_3_Pattern_Recognition_Revised.pdf, Step_4_Pattern_Recognition_Revised.pdf}` |
 | **Setup & Pilot Reports** | `docs/{kaggle_gpu_setup_and_troubleshooting.md, qwen3_4b_pilot_methodology.md, qwen3_4b_pilot_report.md, pilot_audit.md, silent_failure_protocol.md}` |
 | **Dev1000 & PR Audit Reports** | `docs/{qwen3_4b_dev1000_report.md, dev1000_data_audit.md, uncertainty_pr_report.md, assignment_compliance_checklist.md, final_pr_audit_report.md}` |
-| **Submission & Release Guides** | `README.md`, `docs/{academic_submission_guide.md, experiment_index.md, progress_and_decisions.md, release_v1.0.0.md}` |
+| **Submission & Release Guides** | `README.md`, `docs/{README.md, academic_submission_guide.md, experiment_index.md, progress_and_decisions.md, release_v1.0.0.md}` |
 | **Course Write-up Drafts (Preserved)** | `docs/{Detecting_Silent_Failures_Final_Updated.docx, Detecting_Silent_Failures_SVM_Compact_Final.docx, Detecting_Silent_Failures_SVM_Compact_Final.pdf, Detecting_Silent_FailuresPearson_BBN_NBC_Performance_Analysis.pdf}` |
 | **Pytest Suites (All Offline)** | `test_download_datasets.py`, `test_notebooks_execution.py`, `experiments/tests/{test_pilot_pipeline.py, test_job_management.py, test_dev1000_pipeline.py, test_uncertainty_pr.py, test_final_audit.py, test_notebook_regeneration.py, test_release_hygiene.py}` |
 | **Retained Duplicate / Empty Artifacts (Preservation Policy)** | `outputs.zip`, `outputs/classification_v3.zip`, `outputs/svm_classification.zip` (archive duplicates of tracked `outputs/`), `outputs/uncertainty_pr/04_evaluation/matched_coverage_silent_failures.csv` (byte-identical backward-compatibility copy of `source_calibrated_selective_eval.csv`), and empty directory `outputs/qwen3_4b_dev1000_prev/` |

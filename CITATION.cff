@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Detecting Silent Failures of Uncertainty Estimators Under Distribution Shift"
+message: "If you use this repository, notebooks, or audit framework, please cite it using the metadata below."
+type: software
+authors:
+  - alias: "mmnsrti"
+repository-code: "https://github.com/mmnsrti/Detecting-Silent-Failures-of-Uncertainty-Estimators"
+url: "https://github.com/mmnsrti/Detecting-Silent-Failures-of-Uncertainty-Estimators"
+license: Apache-2.0
+version: "1.0.0-pr-course-submission"
+date-released: "2026-12-05"
+keywords:
+  - pattern-recognition
+  - uncertainty-estimation
+  - silent-failures
+  - large-language-models
+  - distribution-shift
+  - selective-classification
+  - commonsenseqa
+  - arc-challenge
