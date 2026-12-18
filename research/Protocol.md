@@ -1,6 +1,23 @@
-# Proposed study protocol v0.1
+# Proposed study protocol v0.2
 
 All choices are provisional. The first pilot measures data feasibility only. No claim depends on any prior coursework.
+
+## Readiness review decisions · 18 December 2026
+
+The initial review is complete. This section takes precedence over provisional defaults below. Implementation still requires explicit owner approval. The next proposed assignment is offline synthetic validation only. Do not download data or weights, train probes or run GPU inference in that assignment.
+
+### First gate · synthetic validation after authorization
+
+Use an isolated worktree based on this documentation branch. Restrict edits to research/. Do not touch coursework, root dependencies or CI. Build offline tests with fabricated four-option questions. Check eight distinct balanced orders, inverse mapping to semantic identity, answer key isolation, leakage-free grouping, exact threshold boundaries, tie handling, invalid views, missing records, duplicates and no-pair cases. Require the same results after row shuffle. Provide tests, a sample report, git diff summary and a preflight checklist. Stop before real data. Synthetic checks only establish correct measurement.
+
+### Source-only feasibility after a separate start
+
+- Proposed subjects for 50 items each are philosophy, world_religions, high_school_us_history, high_school_world_history, high_school_psychology, high_school_macroeconomics, sociology, us_foreign_policy, marketing and management. Seed 73521. Verify eligibility and counts before selection. Reserve remaining subjects including STEM and external OpenBookQA test. Keep all pilot items out of independent evaluation.
+- Before GPU work lock exact model, tokenizer and data revision hashes, prompt hash, dependencies, precision and device in a manifest. Proposed FP16 unquantized, sequential models. Stop for review if incompatible. Smoke test eight source questions before scaling.
+- Define stability only for all eight valid views. Stable correct means every canonical prediction is correct. Stable wrong means one identical incorrect canonical prediction throughout. Always wrong but unstable means multiple wrong identities with no correct view. Mixed means both correct and wrong. Incomplete questions form a separate category excluded from pair construction. Report both planned and complete denominators. Exact top-score ties are flagged and excluded from primary pairing and stability.
+- Enumerate all within-question opposite-correctness pairs per model. Use inclusive boundaries on unrounded scores. Primary yield is distinct questions with at least one pair at (.80,.05), divided by planned questions. Report the grid, complete-only yield, confidence gaps, entropy, option mass, position and predicted-letter distributions. Weight each question equally in future training. Preserve nonflipping questions for BCE. Review concentration by subject and letter even if counts pass. Never pool models to clear a gate.
+- Pilot counts are independent of later joint acceptance. For later evaluation propose ten stochastic samples of the original fixed prompt, T=1, top-p=1, top-k disabled. Agreement equals matches to original canonical answer divided by ten. Count invalid draws as nonmatches and report them. Fit margin and agreement cutoffs on held-out source calibration only and record actual coverage including ties. Do not assume statistical independence. This separate experiment is outside the 8,000 views.
+- Primary scientific contrast for matching is matched vs unmatched ranking at equal budgets, holding representation, question pool and pair count fixed where possible. Keep BCE comparison below as a separate reference. Test logits-only, position-only and shuffled-label controls. Report stable wrong vs stable correct separately across held-out subjects. Second model means independent retraining for replication. Direct transfer is a separate claim.
 
 ## Definitions
 
